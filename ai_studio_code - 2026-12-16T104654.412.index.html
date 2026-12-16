@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1b17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>مجالس الشيخ فركوس | فوائد وفتاوى مصنّفة</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="container topbar-row1">
+      <div class="brand">
+        <span class="brand-star" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="32" height="32">
+            <rect x="14" y="14" width="36" height="36" rx="4" fill="#d4a24c"/>
+            <rect x="14" y="14" width="36" height="36" rx="4" transform="rotate(45 32 32)" fill="#d4a24c"/>
+            <circle cx="32" cy="32" r="9" fill="#0d1b17"/>
+          </svg>
+        </span>
+        <span class="brand-title">مجالس الشيخ فركوس</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="installAppBtn" class="icon-btn hidden" title="تثبيت كتطبيق" aria-label="تثبيت كتطبيق">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+          </svg>
+        </button>
+        <button id="helpBtn" class="icon-btn" title="حول التطبيق" aria-label="حول التطبيق">؟</button>
+        <button id="themeToggleBtn" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">☾</button>
+        <button id="quickExportBtn" class="icon-btn" title="تصدير نسخة احتياطية" aria-label="تصدير نسخة احتياطية">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 15V4m0 0l-4 4m4-4l4 4"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="container topbar-row2">
+      <div class="search-pill">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="headerSearchInput" type="search" placeholder="ابحث في العناوين والأقسام..." autocomplete="off" />
+      </div>
+      <button id="openAddModalBtn" class="btn-gold-outline">+ أضف فائدة</button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- بطاقة الترحيب والإنجاز -->
+    <section class="hero-card">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="progress-emblem">
+          <div class="emblem-frame frame-1"></div>
+          <div class="emblem-frame frame-2"></div>
+          <div class="emblem-circle">
+            <svg class="ring-svg" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle id="heroProgressCircle" class="ring-fill" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
+            </svg>
+            <div class="emblem-text">
+              <span id="heroProgressText" class="emblem-percent">0%</span>
+              <span class="emblem-label">من الفوائد التي قرأتها</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="hero-eyebrow">الشيخ أبو عبد المعز محمد علي فركوس حفظه الله</p>
+        <h1 class="hero-title">فوائد المجالس، بَابًا بَابًا</h1>
+        <p class="hero-desc">
+          ملخصات منتقاة من مجالس الشيخ العلمية، مرتّبة على التبويب الفقهي لفهرس موقعه الرسمي.
+          يُحفظ تقدّمك في القراءة تلقائياً، مع بحث فوري في كل النصوص.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span id="statCategories" class="stat-num">0</span>
+            <span class="stat-label">تبويبًا فقهيًا</span>
+          </div>
+          <div class="stat-box">
+            <span id="statFatwas" class="stat-num">0</span>
+            <span class="stat-label">فائدة ومسألة</span>
+          </div>
+          <div class="stat-box">
+            <span id="statCompleted" class="stat-num">0</span>
+            <span class="stat-label">فائدة أتممتها</span>
+          </div>
+          <div class="stat-box">
+            <span id="statFavorites" class="stat-num">0</span>
+            <span class="stat-label">في المفضلة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقة المتابعة من حيث توقفت -->
+    <section id="resumeCard" class="resume-card hidden">
+      <div class="resume-info">
+        <span class="resume-eyebrow">تابع من حيث توقفت</span>
+        <h2 id="resumeTitle" class="resume-title"></h2>
+        <p id="resumeCategory" class="resume-cat"></p>
+      </div>
+      <button id="resumeBtn" class="btn-teal">تابع</button>
+    </section>
+
+    <!-- بطاقة البحث العميق في النصوص -->
+    <section class="deep-search-card">
+      <h2 class="deep-search-title">ابحث في كلام الشيخ ونصوص الفوائد</h2>
+      <p class="deep-search-desc">
+        اكتب مسألة أو عبارة فقهية، فتظهر لك كل الفوائد التي ذُكرت فيها مع تظليل الكلمات المطابقة.
+      </p>
+      <div class="deep-search-form">
+        <input id="deepSearchInput" type="search" placeholder="مثال: المسح على الخفين، أو: العذر بالجهل" autocomplete="off" />
+        <button id="deepSearchBtn" class="btn-gold">ابحث</button>
+        <button id="deepSearchClearBtn" class="btn-ghost hidden">مسح</button>
+      </div>
+      <p id="deepSearchStatus" class="deep-search-status hidden"></p>
+    </section>
+
+    <!-- شريط التصنيفات الرئيسية (فهرس الموقع) -->
+    <section class="filters-section">
+      <div id="categoryPills" class="category-pills" role="tablist" aria-label="الأقسام الفقهية"></div>
+      <div id="subCategoryBar" class="subcategory-pills hidden"></div>
+    </section>
+
+    <!-- رأس القسم الحالي وشريط تقدمه -->
+    <section class="section-header-bar">
+      <div>
+        <h2 id="sectionHeaderTitle" class="section-title">جميع الفوائد</h2>
+        <p id="sectionHeaderDesc" class="section-desc">اضغط على أي مسألة لقراءتها كاملة وتحديد ما أتممته.</p>
+      </div>
+      <div class="section-progress-wrap">
+        <span id="sectionProgressText" class="section-progress-text">0 / 0 مقروءة</span>
+        <div class="progress-track">
+          <div id="sectionProgressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شبكة بطاقات الفوائد -->
+    <section id="fatwasGrid" class="fatwas-grid"></section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <p>لم يتم العثور على فوائد مطابقة لبحثك.</p>
+      <button id="resetFiltersBtn" class="btn-teal">عرض جميع الفوائد</button>
+    </div>
+  </main>
+
+  <!-- التذييل والنسخ الاحتياطي -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        ملخصات شخصية من مجالس العلم، مرتبة على التبويب الفقهي لموقع فضيلة الشيخ محمد علي فركوس حفظه الله.
+        <br />
+        يُحفظ تقدّمك وما تضيفه من فوائد داخل متصفحك تلقائياً.
+      </p>
+      <div class="footer-actions">
+        <button id="exportDataBtn" class="btn-gold-outline">حفظ نسخة من بياناتي وتقدّمي</button>
+        <label class="btn-gold-outline file-upload-label">
+          استرجاع نسخة
+          <input id="importDataInput" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة قراءة الفائدة -->
+  <div id="readerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-backdrop" data-close="readerModal"></div>
+    <div class="modal-panel reader-panel">
+      <div class="modal-header">
+        <div>
+          <div id="readerBreadcrumb" class="reader-breadcrumb"></div>
+          <span id="readerSource" class="reader-source"></span>
+        </div>
+        <div class="reader-tools">
+          <button id="fontDecBtn" class="icon-btn small" title="تصغير الخط">أ-</button>
+          <button id="fontIncBtn" class="icon-btn small" title="تكبير الخط">أ+</button>
+          <button class="icon-btn small" data-close="readerModal" title="إغلاق">✕</button>
+        </div>
+      </div>
+
+      <div class="reader-scroll">
+        <h2 id="readerTitle" class="reader-title"></h2>
+        <div id="readerBody" class="reader-body"></div>
+      </div>
+
+      <div class="modal-footer reader-footer">
+        <div class="reader-actions-left">
+          <button id="readerDoneBtn" class="btn-teal">تحديد كمقروءة ✓</button>
+          <button id="readerFavBtn" class="btn-ghost">☆ مفضلة</button>
+          <button id="readerCopyBtn" class="btn-ghost">نسخ النص</button>
+        </div>
+        <div class="reader-nav">
+          <button id="readerPrevBtn" class="icon-btn small" title="السابقة">→</button>
+          <button id="readerNextBtn" class="icon-btn small" title="التالية">←</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة فائدة جديدة -->
+  <div id="addModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-backdrop" data-close="addModal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="addModalTitle" class="modal-title">إضافة فائدة أو فتوى جديدة</h2>
+        <button class="icon-btn small" data-close="addModal">✕</button>
+      </div>
+      <form id="addForm" class="add-form">
+        <div class="form-row">
+          <label for="newCategory">القسم الرئيسي (فهرس الموقع) *</label>
+          <select id="newCategory" required></select>
+        </div>
+        <div class="form-row">
+          <label for="newSubCategory">الباب الفرعي *</label>
+          <select id="newSubCategory" required></select>
+        </div>
+        <div class="form-row">
+          <label for="newTitle">عنوان المسألة أو الفائدة *</label>
+          <input id="newTitle" type="text" required placeholder="مثال: حكم صلاة الجماعة لمن يسمع الأذان بالمكبر" />
+        </div>
+        <div class="form-row">
+          <label for="newSource">المصدر / الأسبوع (اختياري)</label>
+          <input id="newSource" type="text" placeholder="مثال: فوائد الأسبوع الأول - مجلس الشيخ" />
+        </div>
+        <div class="form-row">
+          <label for="newContent">نص الفائدة أو الملخص *</label>
+          <textarea id="newContent" rows="7" required placeholder="اكتب نص الفائدة كاملاً هنا..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" data-close="addModal">إلغاء</button>
+          <button type="submit" class="btn-gold">حفظ الفائدة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة المساعدة والتثبيت -->
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-backdrop" data-close="helpModal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="helpModalTitle" class="modal-title">عن التطبيق وطريقة التثبيت</h2>
+        <button class="icon-btn small" data-close="helpModal">✕</button>
+      </div>
+      <div class="help-body">
+        <p><strong>1. تحويل الموقع إلى تطبيق على هاتفك:</strong></p>
+        <ul>
+          <li><strong>أندرويد (Chrome):</strong> اضغط قائمة المتصفح (⋮) ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li>
+          <li><strong>آيفون (Safari):</strong> اضغط زر المشاركة (↑) بالأسفل ثم اختر «إضافة إلى الصفحة الرئيسية».</li>
+        </ul>
+        <p><strong>2. الحفاظ على بياناتك:</strong></p>
+        <p>تُحفظ علامات القراءة والمفضلة والفوائد التي تضيفها محلياً في جهازك. يمكنك تصدير نسخة احتياطية بصيغة JSON من أسفل الصفحة في أي وقت.</p>
+        <p><strong>3. تنبيه علمي:</strong></p>
+        <p>هذه المادة هي ملخصات وتقييدات شخصية من مجالس العلم مرتّبة على تبويب الموقع الرسمي لفضيلة الشيخ، والمرجع الأصلي المعتمد للشيخ هو موقعه الرسمي.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
